@@ -1,0 +1,75 @@
+# KittenTTS Fine-tuning Configuration
+
+# Model Configuration
+model:
+  onnx_path: "KittenML/kitten-tts-nano-0.2"
+  hidden_size: 256
+  num_layers: 4
+  dropout: 0.1
+  use_quantization: true
+
+# Training Configuration
+training:
+  batch_size: 8
+  num_epochs: 100
+  learning_rate: 1e-4
+  weight_decay: 1e-5
+  warmup_steps: 1000
+  max_grad_norm: 1.0
+  gradient_accumulation_steps: 2
+  
+  # Loss weights
+  loss_weights:
+    l1: 1.0
+    l2: 0.5
+    perceptual: 0.1
+    duration: 0.2
+    style: 0.3
+
+# Data Configuration
+data:
+  train_data_path: "data/train"
+  val_data_path: "data/val"
+  test_data_path: "data/test"
+  sample_rate: 24000
+  max_text_length: 200
+  max_audio_length: 10.0  # seconds
+  
+  # Audio preprocessing
+  audio:
+    n_fft: 1024
+    hop_length: 256
+    win_length: 1024
+    mel_channels: 80
+    mel_fmin: 0.0
+    mel_fmax: 8000.0
+
+# Optimization
+optimizer:
+  type: "adamw"
+  lr: 1e-4
+  betas: [0.9, 0.999]
+  eps: 1e-8
+
+scheduler:
+  type: "cosine"
+  warmup_steps: 1000
+  max_steps: 50000
+
+# Logging and Monitoring
+logging:
+  log_dir: "logs"
+  save_dir: "checkpoints"
+  log_interval: 100
+  save_interval: 1000
+  eval_interval: 500
+  use_tensorboard: true
+  use_wandb: false
+  wandb_project: "kittentts-finetune"
+
+# Hardware Configuration
+hardware:
+  device: "cuda"
+  num_workers: 4
+  pin_memory: true
+  mixed_precision: true
